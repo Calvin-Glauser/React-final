@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import MovieActions from "./MovieActions"
 
 export default function MovieCard({ movie }) {
   const [posterFailed, setPosterFailed] = useState(false)
@@ -27,6 +28,7 @@ export default function MovieCard({ movie }) {
         )}
         <h3>{movie.Title}</h3>
       </Link>
+      <MovieActions movie={movie} compact />
     </article>
   )
 }

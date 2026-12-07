@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
+import MovieActions from "../components/MovieActions"
 
 const API_KEY = "2026b80f"
 
@@ -54,6 +55,7 @@ export default function MovieDetails() {
           <p className="detail-meta">{movie.Year} · {movie.Rated} · {movie.Runtime}</p>
           <h1>{movie.Title}</h1>
           <p className="detail-plot">{movie.Plot}</p>
+          <MovieActions movie={movie} />
           <dl className="detail-facts">
             <div><dt>Director</dt><dd>{movie.Director}</dd></div>
             <div><dt>Cast</dt><dd>{movie.Actors}</dd></div>

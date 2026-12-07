@@ -14,9 +14,10 @@ Tested on: 2026-12-07
 - [x] Add a movie to Watchlist and open `/watchlist`.
 - [x] Remove a movie from Watchlist and confirm the library updates.
 - [x] Reload the page and confirm Favorites and Watchlist persist.
-- [x] Open About and confirm the page links to Corrections.
-- [x] Submit the correction form empty and confirm all validation messages appear.
-- [x] Submit a valid correction and confirm the success state appears.
+- [x] Open a movie details page and confirm the review form appears.
+- [x] Submit an empty review and confirm validation messages appear.
+- [x] Submit a valid review and confirm the review appears below the movie.
+- [x] Reload the movie page and confirm the review persists.
 - [x] Enter an unknown URL and confirm the Not Found page appears.
 - [x] Resize the browser to a mobile width and confirm navigation and cards remain usable.
 - [x] Test the API error state with network access unavailable or an invalid API response.

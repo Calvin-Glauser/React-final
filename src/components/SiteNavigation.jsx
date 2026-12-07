@@ -12,7 +12,6 @@ export default function SiteNavigation() {
         <span aria-hidden="true"> · </span>
         <NavLink to="/watchlist">Watchlist {watchlistCount}</NavLink>
       </div>
-      <NavLink to="/corrections" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Corrections</NavLink>
       <NavLink to="/about" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>About</NavLink>
     </nav>
   )

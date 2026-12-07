@@ -6,8 +6,8 @@ import { MovieProvider } from "../context/MovieContext.jsx"
 import { useMovies } from "../context/useMovies"
 import LibraryPage from "../pages/LibraryPage"
 import NotFound from "../pages/NotFound"
-import Corrections from "../pages/Corrections"
-import { validateForm } from "../utils/corrections"
+import MovieReviews from "../components/MovieReviews"
+import { validateReview } from "../utils/reviews"
 
 function StateProbe() {
   const { favoriteCount, watchlistCount, toggleFavorite, toggleWatchlist } = useMovies()
@@ -60,37 +60,34 @@ describe("Notflix requirements", () => {
     expect(screen.getByRole("heading", { name: "Scene not found." })).toBeInTheDocument()
   })
 
-  it("validates required correction form fields", () => {
-    const errors = validateForm({ title: "", year: "24", correctionType: "", email: "bad", details: "short" })
+  it("validates required review fields", () => {
+    const errors = validateReview({ name: "", rating: "", text: "short" })
 
-    expect(errors.title).toBeTruthy()
-    expect(errors.year).toBeTruthy()
-    expect(errors.correctionType).toBeTruthy()
-    expect(errors.email).toBeTruthy()
-    expect(errors.details).toBeTruthy()
+    expect(errors.name).toBeTruthy()
+    expect(errors.rating).toBeTruthy()
+    expect(errors.text).toBeTruthy()
   })
 
-  it("shows form validation errors after submission", async () => {
-    render(<Corrections />)
+  it("shows review validation errors after submission", async () => {
+    render(<MovieReviews movie={{ imdbID: "tt-test", Title: "Test Movie" }} />)
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole("button", { name: "Submit correction" }))
+    await user.click(screen.getByRole("button", { name: "Post review" }))
 
-    expect(screen.getByText("Enter the movie title.")).toBeInTheDocument()
-    expect(screen.getByText("Enter a valid email address.")).toBeInTheDocument()
+    expect(screen.getByText("Enter your name.")).toBeInTheDocument()
+    expect(screen.getByText("Choose a rating from 1 to 5.")).toBeInTheDocument()
   })
 
-  it("shows success after a valid correction submission", async () => {
-    render(<Corrections />)
+  it("posts a valid movie review", async () => {
+    render(<MovieReviews movie={{ imdbID: "tt-test", Title: "Test Movie" }} />)
     const user = userEvent.setup()
 
-    await user.type(screen.getByLabelText("Movie title"), "Test Movie")
-    await user.type(screen.getByLabelText("Release year"), "2026")
-    await user.selectOptions(screen.getByLabelText("Correction type"), "plot")
-    await user.type(screen.getByLabelText("Email address"), "viewer@example.com")
-    await user.type(screen.getByLabelText("Correction details"), "The plot summary needs a correction.")
-    await user.click(screen.getByRole("button", { name: "Submit correction" }))
+    await user.type(screen.getByLabelText("Name"), "Calvin")
+    await user.selectOptions(screen.getByLabelText("Rating"), "5")
+    await user.type(screen.getByLabelText("Review"), "A great movie with a strong story.")
+    await user.click(screen.getByRole("button", { name: "Post review" }))
 
-    expect(screen.getByRole("heading", { name: "Thank you." })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Calvin" })).toBeInTheDocument()
+    expect(screen.getByText("A great movie with a strong story.")).toBeInTheDocument()
   })
 })

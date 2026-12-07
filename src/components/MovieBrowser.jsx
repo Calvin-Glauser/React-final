@@ -16,7 +16,7 @@ function MovieRow({ title, query, showError }) {
 			<h2>{title}</h2>
 			<MovieResults
 				query={query}
-				layout="row"
+				layout="carousel"
 				loadingMessage="Loading movies..."
 				showError={showError}
 			/>

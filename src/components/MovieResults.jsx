@@ -9,7 +9,7 @@ export default function MovieResults({
   yearFilter = "",
 }) {
   const { movies, loading, error, retry } = useMovieSearch(query)
-  const statusClassName = layout === "row" ? "row-status" : "search-message"
+  const statusClassName = layout === "carousel" ? "row-status" : "search-message"
 
   if (error && !showError) return null
   if (error) {

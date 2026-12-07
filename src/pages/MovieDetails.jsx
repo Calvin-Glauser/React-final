@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import MovieActions from "../components/MovieActions"
+import MovieReviews from "../components/MovieReviews"
 
 const API_KEY = "2026b80f"
 
@@ -64,6 +65,7 @@ export default function MovieDetails() {
           </dl>
         </div>
       </article>
+      <MovieReviews movie={movie} />
     </main>
   )
 }

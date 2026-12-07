@@ -25,14 +25,50 @@ function MovieRow({ title, query, showError }) {
 }
 
 function SearchResults({ query }) {
+	const [layout, setLayout] = useState("grid")
+	const [yearFilter, setYearFilter] = useState("")
+
 	return (
 		<main className="page-content search-page">
 			<h1>
 				Results for <span>“{query.trim()}”</span>
 			</h1>
+			<div className="search-tools" aria-label="Search result controls">
+				<label htmlFor="year-filter">Year</label>
+				<input
+					id="year-filter"
+					inputMode="numeric"
+					placeholder="Any year"
+					value={yearFilter}
+					onChange={(event) => setYearFilter(event.target.value.trim())}
+				/>
+				<button
+					type="button"
+					className={
+						layout === "grid"
+							? "action-button active"
+							: "action-button"
+					}
+					aria-pressed={layout === "grid"}
+					onClick={() => setLayout("grid")}
+				>
+					Grid
+				</button>
+				<button
+					type="button"
+					className={
+						layout === "row" ? "action-button active" : "action-button"
+					}
+					aria-pressed={layout === "row"}
+					onClick={() => setLayout("row")}
+				>
+					List
+				</button>
+			</div>
 			<MovieResults
 				query={query}
-				layout="grid"
+				layout={layout}
+				yearFilter={yearFilter}
 				loadingMessage="Searching movies..."
 			/>
 		</main>

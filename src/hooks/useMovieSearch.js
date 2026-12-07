@@ -4,6 +4,7 @@ const API_KEY = "2026b80f"
 
 export default function useMovieSearch(query) {
   const [searchState, setSearchState] = useState({ movies: [], loading: true, error: null })
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const searchQuery = query.trim()
@@ -23,7 +24,7 @@ export default function useMovieSearch(query) {
         const response = await fetch(url, { signal: controller.signal })
 
         if (response.status === 401) {
-          throw new Error("OMDb rejected the API key. Update it to load movie posters.")
+          throw new Error("OMDb rejected the API key. Try again or update the key.")
         }
         if (!response.ok) {
           throw new Error(`Movie search failed with status ${response.status}.`)
@@ -50,7 +51,10 @@ export default function useMovieSearch(query) {
       clearTimeout(timeoutId)
       controller.abort()
     }
-  }, [query])
+  }, [query, retryCount])
 
-  return searchState
+  return {
+    ...searchState,
+    retry: () => setRetryCount((count) => count + 1),
+  }
 }

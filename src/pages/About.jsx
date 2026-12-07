@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 export default function About() {
   return (
     <main className="page-content about-page">
@@ -7,6 +9,7 @@ export default function About() {
         Notflix uses the OMDb API to search movie titles and display poster details.
         Save favorites, build a watchlist, and submit a correction for a movie entry.
       </p>
+      <Link className="primary-link" to="/corrections">Submit a correction</Link>
     </main>
   )
 }

@@ -3,6 +3,7 @@ import HomePage from "./components/HomePage"
 import MovieBrowser from "./components/MovieBrowser"
 import { MovieProvider } from "./context/MovieContext.jsx"
 import About from "./pages/About"
+import Corrections from "./pages/Corrections"
 import LibraryPage from "./pages/LibraryPage"
 import MovieDetails from "./pages/MovieDetails"
 import NotFound from "./pages/NotFound"
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/favorites" element={<LibraryPage type="favorites" />} />
           <Route path="/watchlist" element={<LibraryPage type="watchlist" />} />
           <Route path="/about" element={<About />} />
+          <Route path="/corrections" element={<Corrections />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

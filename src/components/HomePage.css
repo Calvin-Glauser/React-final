@@ -121,6 +121,26 @@
   color: rgba(243, 239, 230, 0.7);
 }
 
+.home-browse-link {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 28px;
+  padding: 12px 18px;
+  border: 1px solid #f3efe6;
+  color: #f3efe6;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.home-browse-link:hover,
+.home-browse-link:focus-visible {
+  background: #f3efe6;
+  color: #10100f;
+}
+
 @keyframes poster-arrive {
   from { opacity: 0; }
   to { opacity: 1; }

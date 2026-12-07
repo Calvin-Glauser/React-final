@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import "./HomePage.css"
 
 const API_KEY = "2026b80f"
@@ -27,7 +28,7 @@ export default function HomePage() {
           results.flat().forEach((movie) => {
             if (movie.Poster && movie.Poster !== "N/A") uniquePosters.set(movie.imdbID, movie)
           })
-          setPosters([...uniquePosters.values()])
+          setPosters([...uniquePosters.values()].slice(0, 24))
         }
       } catch (error) {
         if (!controller.signal.aborted) console.error("Could not load background posters.", error)
@@ -63,6 +64,7 @@ export default function HomePage() {
         <p className="home-description">
           A world of movies, one good choice away.
         </p>
+        <Link className="home-browse-link" to="/browse">Enter the catalog</Link>
       </section>
       <p className="home-footnote">A LITTLE LESS SCROLLING. A LOT MORE CINEMA.</p>
     </main>

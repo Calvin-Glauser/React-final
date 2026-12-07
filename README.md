@@ -1,16 +1,80 @@
-# React + Vite
+# Notflix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Notflix is a React movie discovery app built with the OMDb API. It includes browsing, search, movie details, favorites, a watchlist, and a correction form.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Home, browse, details, favorites, watchlist, corrections, about, and not found pages
+- Dynamic movie routes using `/movie/:imdbID`
+- Shared favorites and watchlist state with Context and `useReducer`
+- Local persistence with `localStorage`
+- Controlled correction form with field validation
+- Custom `useMovieSearch` hook
+- Loading, empty, error, and retry API states
+- Grid and list search layouts
+- Year filtering for search results
+- Responsive navigation and movie layouts
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- React Router
+- Vite
+- JavaScript
+- CSS
+- OMDb API
+- Vitest
+- React Testing Library
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requirements: Node.js and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+## Available commands
+
+```sh
+npm run dev
+npm run build
+npm run lint
+npm test
+npm run test:watch
+npm run preview
+```
+
+## Testing
+
+The automated suite uses Vitest and React Testing Library. It covers shared state, empty library routes, unknown routes, form validation, and successful correction submission.
+
+Run:
+
+```sh
+npm test
+```
+
+The completed manual test checklist is in `MANUAL_TEST_CHECKLIST.md`.
+
+## Routes
+
+- `/` Home
+- `/browse` Movie browse and search
+- `/movie/:imdbID` Dynamic movie details
+- `/favorites` Saved favorites
+- `/watchlist` Saved watchlist
+- `/corrections` Correction form
+- `/about` Project information
+- `*` Not Found page
+
+## Repository
+
+https://github.com/Calvin-Glauser/React-final
+
+## Reflection
+
+I verified the app with lint, production builds, automated tests, and manual browser checks. The hardest bug was keeping shared favorites and watchlist state consistent between cards, details, persisted storage, and library routes. I solved it by moving that state into a single Context provider and `useReducer` flow. This project gave me a clearer understanding of route parameters, derived state, custom hooks, controlled forms, and API error boundaries in React.
